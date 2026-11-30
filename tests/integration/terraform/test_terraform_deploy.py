@@ -100,7 +100,12 @@ def test_terraform_apply_deploys_postgresql(juju: jubilant.Juju) -> None:
     )
 
     juju.wait(
-        lambda status: jubilant.all_active(status, APP) and jubilant.all_agents_idle(status, APP),
+        lambda status: (
+            jubilant.all_active(status, APP)
+            and jubilant.all_agents_idle(status, APP)
+            and "postgresql-database-offer" in status.offers
+            and status.offers["postgresql-database-offer"].app == APP
+        ),
         error=lambda status: jubilant.any_error(status, APP),
         timeout=TIMEOUT,
     )
@@ -111,6 +116,15 @@ def test_terraform_apply_deploys_postgresql(juju: jubilant.Juju) -> None:
         TERRAFORM_MODULE, TF_TIMEOUT, "output", "-raw", "application_name", capture=True
     )
     assert output.stdout.strip() == APP, f"application_name output: {output.stdout!r}"
+
+    offers = _run_terraform(
+        TERRAFORM_MODULE, TF_TIMEOUT, "output", "-json", "offers", capture=True
+    )
+    offer_urls = json.loads(offers.stdout)
+    assert set(offer_urls) == {"database"}
+    assert offer_urls["database"].endswith(".postgresql-database-offer"), (
+        f"unexpected database offer URL: {offer_urls['database']!r}"
+    )
 
 
 @pytest.mark.skipif(CHARM_SOURCE != "local", reason="TERRAFORM_CHARM_SOURCE != local")

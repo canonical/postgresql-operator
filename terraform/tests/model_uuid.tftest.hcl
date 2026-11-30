@@ -26,6 +26,11 @@ run "deprecated_juju_model_still_works" {
     condition     = juju_application.machine_postgresql.model_uuid == "11111111-2222-4333-8444-555555555555"
     error_message = "juju_model must keep working as a fallback for model_uuid"
   }
+
+  assert {
+    condition     = juju_offer.postgresql_database_offer.model_uuid == "11111111-2222-4333-8444-555555555555"
+    error_message = "juju_model must also be used as the fallback model UUID for the database offer"
+  }
 }
 
 run "both_inputs_with_the_same_value_are_accepted" {
