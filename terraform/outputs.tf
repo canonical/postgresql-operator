@@ -16,6 +16,13 @@ output "provides" {
   }
 }
 
+output "offers" {
+  description = "Map of all the Juju offers created by this module"
+  value = {
+    database = juju_offer.postgresql_database_offer.url
+  }
+}
+
 output "requires" {
   value = {
     replication         = "replication"

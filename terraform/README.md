@@ -73,6 +73,28 @@ Note: the module variables `units`, `machine` and `machines` are self-exclusive:
 
 Check [Charmed PostgreSQL Deployment How-to](https://charmhub.io/postgresql/docs/h-deploy-terraform) for more examples.
 
+## Integrating external applications
+
+The module automatically creates a Juju offer named `postgresql-database-offer`
+for the deployed application's `database` endpoint. Its URL is available in the
+`offers.database` output and can be used to integrate applications in other Juju
+models.
+
+When applying this module directly, retrieve the URL with:
+```shell
+terraform output -json offers | jq -r '.database'
+```
+
+In the client application's model, consume the offer and integrate it with the
+application's PostgreSQL endpoint:
+```shell
+juju consume <offer-url> external-postgresql
+juju integrate <client-application>:<postgresql-endpoint> external-postgresql:database
+```
+
+The consuming user must have access to the offer. When using this module from
+another Terraform module, the URL is available as `module.postgresql.offers.database`.
+
 ## Inputs
 
 | Name | Description | Type | Default | Required |
@@ -100,4 +122,5 @@ Check [Charmed PostgreSQL Deployment How-to](https://charmhub.io/postgresql/docs
 | application_name | Application name which make up this product module |
 | provides | Endpoints charm provides |
 | requires | Endpoints charm requires |
+| offers | Map of Juju offer URLs; `database` exposes the PostgreSQL `database` endpoint |
 
