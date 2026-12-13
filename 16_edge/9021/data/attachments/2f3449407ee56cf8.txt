@@ -1,0 +1,131 @@
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-a/1 [executing] blocked: Circular replication detected
+  postgresql-c/0 [idle] active: Primary
+[32mINFO    [0m juju.model:__init__.py:3254 Waiting for model:
+  postgresql-a/1 [idle] blocked: Logical replication setup is invalid. Check logs
+  postgresql-c/0 [executing] active: Primary
+[32mINFO    [0m pytest_operator.plugin:plugin.py:951 Model status:
+
+Model    Controller     Cloud/Region         Version  SLA          Timestamp
+testing  concierge-lxd  localhost/localhost  3.6.31   unsupported  02:05:48Z
+
+App                Version  Status  Scale  Charm            Channel        Rev  Exposed  Message
+data-integrator-a           active      1  data-integrator  latest/stable  418  no       
+data-integrator-b           active      1  data-integrator  latest/stable  418  no       
+data-integrator-c           active      1  data-integrator  latest/stable  418  no       
+postgresql-a       16.15    active      1  postgresql                        1  no       
+postgresql-b       16.15    active      1  postgresql                        0  no       
+postgresql-c       16.15    active      1  postgresql                        2  no       
+
+Unit                  Workload  Agent  Machine  Public address  Ports     Message
+data-integrator-a/0*  active    idle   1        10.236.241.138            
+data-integrator-b/0*  active    idle   2        10.236.241.109            
+data-integrator-c/0*  active    idle   0        10.236.241.91             
+postgresql-a/1*       active    idle   5        10.236.241.110  5432/tcp  Primary
+postgresql-b/0*       active    idle   3        10.236.241.78   5432/tcp  Primary
+postgresql-c/0*       active    idle   4        10.236.241.218  5432/tcp  Primary
+
+Machine  State    Address         Inst id        Base          AZ             Message
+0        started  10.236.241.91   juju-f7beb7-0  ubuntu@24.04  runnervmdxvd2  Running
+1        started  10.236.241.138  juju-f7beb7-1  ubuntu@24.04  runnervmdxvd2  Running
+2        started  10.236.241.109  juju-f7beb7-2  ubuntu@24.04  runnervmdxvd2  Running
+3        started  10.236.241.78   juju-f7beb7-3  ubuntu@24.04  runnervmdxvd2  Running
+4        started  10.236.241.218  juju-f7beb7-4  ubuntu@24.04  runnervmdxvd2  Running
+5        started  10.236.241.110  juju-f7beb7-5  ubuntu@24.04  runnervmdxvd2  Running
+
+[32mINFO    [0m pytest_operator.plugin:plugin.py:957 Juju error logs:
+
+machine-1: 01:49:39 ERROR juju.worker.dependency "kvm-container-provisioner" manifold worker returned unexpected error: container types not yet available
+machine-1: 01:49:39 ERROR juju.worker.dependency "lxd-container-provisioner" manifold worker returned unexpected error: container types not yet available
+machine-0: 01:49:48 ERROR juju.worker.dependency "kvm-container-provisioner" manifold worker returned unexpected error: container types not yet available
+machine-0: 01:49:48 ERROR juju.worker.dependency "lxd-container-provisioner" manifold worker returned unexpected error: container types not yet available
+machine-2: 01:49:50 ERROR juju.worker.dependency "lxd-container-provisioner" manifold worker returned unexpected error: container types not yet available
+machine-2: 01:49:50 ERROR juju.worker.dependency "kvm-container-provisioner" manifold worker returned unexpected error: container types not yet available
+machine-3: 01:50:06 ERROR juju.worker.dependency "kvm-container-provisioner" manifold worker returned unexpected error: container types not yet available
+machine-3: 01:50:06 ERROR juju.worker.dependency "lxd-container-provisioner" manifold worker returned unexpected error: container types not yet available
+machine-5: 01:50:07 ERROR juju.worker.dependency "lxd-container-provisioner" manifold worker returned unexpected error: container types not yet available
+machine-5: 01:50:07 ERROR juju.worker.dependency "kvm-container-provisioner" manifold worker returned unexpected error: container types not yet available
+machine-4: 01:50:13 ERROR juju.worker.dependency "lxd-container-provisioner" manifold worker returned unexpected error: container types not yet available
+machine-4: 01:50:13 ERROR juju.worker.dependency "kvm-container-provisioner" manifold worker returned unexpected error: container types not yet available
+unit-postgresql-b-0: 01:50:19 ERROR unit.postgresql-b/0.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fa0d1e06fc0 state=finished raised Exception>]
+unit-postgresql-b-0: 01:50:19 ERROR unit.postgresql-b/0.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fa0d0c8f3e0 state=finished raised Exception>]
+unit-postgresql-a-1: 01:50:20 ERROR unit.postgresql-a/1.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f12ba9dc860 state=finished raised Exception>]
+unit-postgresql-a-1: 01:50:20 ERROR unit.postgresql-a/1.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f12b999e3f0 state=finished raised Exception>]
+unit-postgresql-b-0: 01:50:20 ERROR unit.postgresql-b/0.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f7a84206fc0 state=finished raised Exception>]
+unit-postgresql-b-0: 01:50:20 ERROR unit.postgresql-b/0.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f7a83d24740 state=finished raised Exception>]
+unit-postgresql-a-1: 01:50:21 ERROR unit.postgresql-a/1.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fc21aa2efc0 state=finished raised Exception>]
+unit-postgresql-a-1: 01:50:21 ERROR unit.postgresql-a/1.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fc21a6e81a0 state=finished raised Exception>]
+unit-postgresql-b-0: 01:50:22 ERROR unit.postgresql-b/0.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f424780ac60 state=finished raised Exception>]
+unit-postgresql-b-0: 01:50:22 ERROR unit.postgresql-b/0.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f4246f1c7a0 state=finished raised Exception>]
+unit-postgresql-a-1: 01:50:22 ERROR unit.postgresql-a/1.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f0875dc9640 state=finished raised Exception>]
+unit-postgresql-a-1: 01:50:22 ERROR unit.postgresql-a/1.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f0875dcaea0 state=finished raised Exception>]
+unit-postgresql-c-0: 01:50:22 ERROR unit.postgresql-c/0.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fca57b96fc0 state=finished raised Exception>]
+unit-postgresql-c-0: 01:50:22 ERROR unit.postgresql-c/0.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fca57563440 state=finished raised Exception>]
+unit-postgresql-b-0: 01:50:23 ERROR unit.postgresql-b/0.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f8b6cf026f0 state=finished raised Exception>]
+unit-postgresql-b-0: 01:50:23 ERROR unit.postgresql-b/0.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f8b6c624c20 state=finished raised Exception>]
+unit-postgresql-a-1: 01:50:24 ERROR unit.postgresql-a/1.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f51887c1400 state=finished raised Exception>]
+unit-postgresql-a-1: 01:50:24 ERROR unit.postgresql-a/1.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f51887c2ba0 state=finished raised Exception>]
+unit-postgresql-c-0: 01:50:24 ERROR unit.postgresql-c/0.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fc76853fc20 state=finished raised Exception>]
+unit-postgresql-b-0: 01:50:24 ERROR unit.postgresql-b/0.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f780ec03b90 state=finished raised Exception>]
+unit-postgresql-c-0: 01:50:24 ERROR unit.postgresql-c/0.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fc767f2c830 state=finished raised Exception>]
+unit-postgresql-a-1: 01:50:25 ERROR unit.postgresql-a/1.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f6ce09feba0 state=finished raised Exception>]
+unit-postgresql-c-0: 01:50:25 ERROR unit.postgresql-c/0.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fb6c1f9c350 state=finished raised Exception>]
+unit-postgresql-c-0: 01:50:25 ERROR unit.postgresql-c/0.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fb6c17c8a70 state=finished raised Exception>]
+unit-postgresql-c-0: 01:50:26 ERROR unit.postgresql-c/0.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f092c8b7710 state=finished raised Exception>]
+unit-postgresql-c-0: 01:50:26 ERROR unit.postgresql-c/0.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f092cc0b680 state=finished raised Exception>]
+unit-postgresql-c-0: 01:50:27 ERROR unit.postgresql-c/0.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f5aa0af8200 state=finished raised Exception>]
+unit-postgresql-a-1: 01:50:47 ERROR unit.postgresql-a/1.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f6cdfdfcb30 state=finished raised Exception>]
+unit-postgresql-b-0: 01:50:50 ERROR unit.postgresql-b/0.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f780e41db20 state=finished raised Exception>]
+unit-postgresql-c-0: 01:50:54 ERROR unit.postgresql-c/0.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f5aa0027170 state=finished raised Exception>]
+unit-postgresql-a-1: 01:51:11 ERROR unit.postgresql-a/1.juju-log single_kernel_postgresql.managers.patroni:Unable to get the state of the cluster
+Traceback (most recent call last):
+  File "/var/lib/juju/agents/unit-postgresql-a-1/charm/venv/lib/python3.12/site-packages/single_kernel_postgresql/managers/patroni.py", line 503, in online_cluster_members
+    cluster_status = self.cached_cluster_status
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/functools.py", line 995, in __get__
+    val = self.func(instance)
+          ^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/juju/agents/unit-postgresql-a-1/charm/venv/lib/python3.12/site-packages/single_kernel_postgresql/managers/patroni.py", line 208, in cached_cluster_status
+    return self.cluster_status()
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/juju/agents/unit-postgresql-a-1/charm/venv/lib/python3.12/site-packages/single_kernel_postgresql/managers/patroni.py", line 244, in cluster_status
+    raise RetryError(
+tenacity.RetryError: RetryError[<Future at 0x7efddd2c1910 state=finished raised Exception>]
+unit-postgresql-b-0: 01:51:15 ERROR unit.postgresql-b/0.juju-log single_kernel_postgresql.managers.patroni:Unable to get the state of the cluster
+Traceback (most recent call last):
+  File "/var/lib/juju/agents/unit-postgresql-b-0/charm/venv/lib/python3.12/site-packages/single_kernel_postgresql/managers/patroni.py", line 503, in online_cluster_members
+    cluster_status = self.cached_cluster_status
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/functools.py", line 995, in __get__
+    val = self.func(instance)
+          ^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/juju/agents/unit-postgresql-b-0/charm/venv/lib/python3.12/site-packages/single_kernel_postgresql/managers/patroni.py", line 208, in cached_cluster_status
+    return self.cluster_status()
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/juju/agents/unit-postgresql-b-0/charm/venv/lib/python3.12/site-packages/single_kernel_postgresql/managers/patroni.py", line 244, in cluster_status
+    raise RetryError(
+tenacity.RetryError: RetryError[<Future at 0x7f93b99aa330 state=finished raised Exception>]
+unit-postgresql-c-0: 01:51:17 ERROR unit.postgresql-c/0.juju-log single_kernel_postgresql.managers.patroni:Unable to get the state of the cluster
+Traceback (most recent call last):
+  File "/var/lib/juju/agents/unit-postgresql-c-0/charm/venv/lib/python3.12/site-packages/single_kernel_postgresql/managers/patroni.py", line 503, in online_cluster_members
+    cluster_status = self.cached_cluster_status
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/functools.py", line 995, in __get__
+    val = self.func(instance)
+          ^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/juju/agents/unit-postgresql-c-0/charm/venv/lib/python3.12/site-packages/single_kernel_postgresql/managers/patroni.py", line 208, in cached_cluster_status
+    return self.cluster_status()
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/juju/agents/unit-postgresql-c-0/charm/venv/lib/python3.12/site-packages/single_kernel_postgresql/managers/patroni.py", line 244, in cluster_status
+    raise RetryError(
+tenacity.RetryError: RetryError[<Future at 0x7f9b80ec4920 state=finished raised Exception>]
+unit-postgresql-a-1: 01:59:30 ERROR unit.postgresql-a/1.juju-log single_kernel_postgresql.managers.logical_replication:Logical replication validation: circular replication detected for table public.users in database testdb
+unit-postgresql-b-0: 01:59:33 ERROR unit.postgresql-b/0.juju-log logical-replication-offer:23: single_kernel_postgresql.managers.logical_replication:Cannot create/update publication for logical-replication-offer #23: circular replication detected for tables public.users in database testdb
+unit-postgresql-b-0: 01:59:43 ERROR unit.postgresql-b/0.juju-log single_kernel_postgresql.managers.logical_replication:Cannot create/update publication for logical-replication-offer #23: circular replication detected for tables public.users in database testdb
+unit-postgresql-a-1: 02:00:56 ERROR juju.worker.dependency "uniter" manifold worker returned unexpected error: relation scope id "2d527830-3f33-471f-8d62-5371eef7beb7:r#23#postgresql-b": settings 2d527830-3f33-471f-8d62-5371eef7beb7:r#23#postgresql-b not found (not found)
+unit-postgresql-c-0: 02:04:52 ERROR unit.postgresql-c/0.juju-log logical-replication-offer:26: single_kernel_postgresql.managers.logical_replication:Cannot create/update publication for logical-replication-offer #26: circular replication detected for tables public.users in database testdb
+unit-postgresql-a-1: 02:04:55 ERROR unit.postgresql-a/1.juju-log logical-replication:26: single_kernel_postgresql.managers.logical_replication:Logical replication validation: Publisher rejected subscription: circular replication detected for tables public.users in database testdb
+unit-postgresql-c-0: 02:05:04 ERROR unit.postgresql-c/0.juju-log single_kernel_postgresql.managers.logical_replication:Cannot create/update publication for logical-replication-offer #26: circular replication detected for tables public.users in database testdb
+unit-postgresql-a-1: 02:05:16 ERROR unit.postgresql-a/1.juju-log logical-replication:26: single_kernel_postgresql.managers.logical_replication:Logical replication validation: table public.orders in database testdb isn't empty
+
+[32mINFO    [0m pytest_operator.plugin:plugin.py:1039 Forgetting model main...
