@@ -31,7 +31,7 @@ def make_relation(charm=None) -> PostgreSQLAsyncReplication:
     """
     return PostgreSQLAsyncReplication(
         charm if charm is not None else MagicMock(),
-        MagicMock(),  # state
+        MagicMock(replication_conflict_message=None),  # state
         MagicMock(),  # manager
         MagicMock(),  # patroni_manager
         MagicMock(),  # workload
@@ -57,6 +57,7 @@ def make_real_manager(state: MagicMock) -> AsyncReplicationManager:
 def make_relation_with_real_manager(charm=None, state=None) -> PostgreSQLAsyncReplication:
     """Build the lib handler around a real manager over a mock state."""
     state = state if state is not None else MagicMock()
+    state.replication_conflict_message = None
     manager = make_real_manager(state)
     return PostgreSQLAsyncReplication(
         charm if charm is not None else MagicMock(),
