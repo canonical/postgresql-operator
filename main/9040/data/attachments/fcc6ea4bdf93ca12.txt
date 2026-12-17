@@ -1,0 +1,174 @@
+[32mINFO    [0m pytest_operator.plugin:plugin.py:951 Model status:
+
+Model    Controller     Cloud/Region         Version  SLA          Timestamp
+testing  concierge-lxd  localhost/localhost  3.6.31   unsupported  00:11:44Z
+
+App                  Version  Status  Scale  Charm                Channel      Rev  Exposed  Message
+postgresql           14.25    active      3  postgresql                          0  no       
+postgresql-test-app           active      1  postgresql-test-app  latest/edge  647  no       received database credentials of the first database
+
+Unit                    Workload     Agent      Machine  Public address  Ports     Message
+postgresql-test-app/0*  active       idle       3        10.223.60.99              received database credentials of the first database
+postgresql/0*           waiting      idle       0        10.223.60.42    5432/tcp  other units upgrading first...
+postgresql/1            maintenance  executing  1        10.223.60.98    5432/tcp  refreshing the snap
+postgresql/2            waiting      idle       2        10.223.60.199   5432/tcp  other units upgrading first...
+
+Machine  State    Address        Inst id        Base          AZ             Message
+0        started  10.223.60.42   juju-07c50d-0  ubuntu@22.04  runnervmqxpcs  Running
+1        started  10.223.60.98   juju-07c50d-1  ubuntu@22.04  runnervmqxpcs  Running
+2        started  10.223.60.199  juju-07c50d-2  ubuntu@22.04  runnervmqxpcs  Running
+3        started  10.223.60.99   juju-07c50d-3  ubuntu@22.04  runnervmqxpcs  Running
+
+[32mINFO    [0m pytest_operator.plugin:plugin.py:957 Juju error logs:
+
+machine-0: 00:05:34 ERROR juju.worker.dependency "kvm-container-provisioner" manifold worker returned unexpected error: container types not yet available
+machine-0: 00:05:34 ERROR juju.worker.dependency "lxd-container-provisioner" manifold worker returned unexpected error: container types not yet available
+machine-2: 00:05:47 ERROR juju.worker.dependency "lxd-container-provisioner" manifold worker returned unexpected error: container types not yet available
+machine-2: 00:05:47 ERROR juju.worker.dependency "kvm-container-provisioner" manifold worker returned unexpected error: container types not yet available
+machine-3: 00:06:03 ERROR juju.worker.dependency "lxd-container-provisioner" manifold worker returned unexpected error: container types not yet available
+machine-3: 00:06:03 ERROR juju.worker.dependency "kvm-container-provisioner" manifold worker returned unexpected error: container types not yet available
+unit-postgresql-0: 00:06:34 ERROR unit.postgresql/0.juju-log Unable to get the state of the cluster
+Traceback (most recent call last):
+  File "/var/lib/juju/agents/unit-postgresql-0/charm/src/cluster.py", line 588, in are_replicas_up
+    members = self.cluster_status()
+  File "/var/lib/juju/agents/unit-postgresql-0/charm/src/cluster.py", line 377, in cluster_status
+    raise RetryError(
+tenacity.RetryError: RetryError[<Future at 0x7f092a24b760 state=finished raised Exception>]
+unit-postgresql-0: 00:06:37 ERROR unit.postgresql/0.juju-log Unable to get the state of the cluster
+Traceback (most recent call last):
+  File "/var/lib/juju/agents/unit-postgresql-0/charm/src/cluster.py", line 588, in are_replicas_up
+    members = self.cluster_status()
+  File "/var/lib/juju/agents/unit-postgresql-0/charm/src/cluster.py", line 377, in cluster_status
+    raise RetryError(
+tenacity.RetryError: RetryError[<Future at 0x7f82d6785720 state=finished raised Exception>]
+unit-postgresql-0: 00:06:40 ERROR unit.postgresql/0.juju-log Unable to get the state of the cluster
+Traceback (most recent call last):
+  File "/var/lib/juju/agents/unit-postgresql-0/charm/src/cluster.py", line 588, in are_replicas_up
+    members = self.cluster_status()
+  File "/var/lib/juju/agents/unit-postgresql-0/charm/src/cluster.py", line 377, in cluster_status
+    raise RetryError(
+tenacity.RetryError: RetryError[<Future at 0x7f928f4b96f0 state=finished raised Exception>]
+machine-1: 00:06:41 ERROR juju.worker.dependency "kvm-container-provisioner" manifold worker returned unexpected error: container types not yet available
+machine-1: 00:06:41 ERROR juju.worker.dependency "lxd-container-provisioner" manifold worker returned unexpected error: container types not yet available
+unit-postgresql-0: 00:06:44 ERROR unit.postgresql/0.juju-log Unable to get the state of the cluster
+Traceback (most recent call last):
+  File "/var/lib/juju/agents/unit-postgresql-0/charm/src/cluster.py", line 588, in are_replicas_up
+    members = self.cluster_status()
+  File "/var/lib/juju/agents/unit-postgresql-0/charm/src/cluster.py", line 377, in cluster_status
+    raise RetryError(
+tenacity.RetryError: RetryError[<Future at 0x7fa53698ec80 state=finished raised Exception>]
+unit-postgresql-0: 00:06:47 ERROR unit.postgresql/0.juju-log Unable to get the state of the cluster
+Traceback (most recent call last):
+  File "/var/lib/juju/agents/unit-postgresql-0/charm/src/cluster.py", line 588, in are_replicas_up
+    members = self.cluster_status()
+  File "/var/lib/juju/agents/unit-postgresql-0/charm/src/cluster.py", line 377, in cluster_status
+    raise RetryError(
+tenacity.RetryError: RetryError[<Future at 0x7f90a9759720 state=finished raised Exception>]
+unit-postgresql-0: 00:06:56 ERROR unit.postgresql/0.juju-log Failed to list PostgreSQL database users: could not translate host name "None" to address: Temporary failure in name resolution
+
+unit-postgresql-1: 00:11:36 ERROR unit.postgresql/1.juju-log upgrade:0: An exception occurred when installing charmed-postgresql. Reason: Snap: 'charmed-postgresql' -- command ['snap', 'refresh', 'charmed-postgresql', '--revision="417"'] failed!
+Stderr:
+error: cannot perform the following tasks:
+- Download snap "charmed-postgresql" (417) from channel "latest/stable" (Get "https://canonical-bos01.cdn.snapcraftcontent.com/download-origin/canonical-lgw01/mAiAP9VqaDs9TXjjb9RpIULHkYwb9IoH_417.snap?interactive=1&token=1797480000_22d02c2d4e0456bb6dbb0a229ecd16d1044fff92": dial tcp [2620:2d:4002:1::33]:443: connect: network is unreachable)
+
+Latest logs:
+Dec 17 00:06:34 juju-07c50d-1 systemd[1]: /lib/systemd/system/snapd.service:23: Unknown key name 'RestartMode' in section 'Service', ignoring.
+Dec 17 00:06:40 juju-07c50d-1 systemd[1]: /lib/systemd/system/snapd.service:23: Unknown key name 'RestartMode' in section 'Service', ignoring.
+Dec 17 00:06:40 juju-07c50d-1 systemd[1]: /lib/systemd/system/snapd.service:23: Unknown key name 'RestartMode' in section 'Service', ignoring.
+Dec 17 00:06:40 juju-07c50d-1 systemd[1]: /lib/systemd/system/snapd.service:23: Unknown key name 'RestartMode' in section 'Service', ignoring.
+Dec 17 00:06:52 juju-07c50d-1 snapd[231]: api_snaps.go:522: Installing snap "charmed-postgresql" revision 470
+Dec 17 00:06:52 juju-07c50d-1 groupadd[2771]: group added to /etc/group: name=snapd-range-524288-root, GID=524288
+Dec 17 00:06:52 juju-07c50d-1 groupadd[2771]: group added to /etc/gshadow: name=snapd-range-524288-root
+Dec 17 00:06:52 juju-07c50d-1 groupadd[2771]: new group: name=snapd-range-524288-root, GID=524288
+Dec 17 00:06:52 juju-07c50d-1 useradd[2777]: new user: name=snapd-range-524288-root, UID=524288, GID=524288, home=/nonexistent, shell=/usr/bin/false, from=none
+Dec 17 00:06:52 juju-07c50d-1 groupadd[2784]: group added to /etc/group: name=snap_daemon, GID=584788
+Dec 17 00:06:52 juju-07c50d-1 groupadd[2784]: group added to /etc/gshadow: name=snap_daemon
+Dec 17 00:06:52 juju-07c50d-1 groupadd[2784]: new group: name=snap_daemon, GID=584788
+Dec 17 00:06:53 juju-07c50d-1 useradd[2790]: new user: name=snap_daemon, UID=584788, GID=584788, home=/nonexistent, shell=/usr/bin/false, from=none
+Dec 17 00:06:56 juju-07c50d-1 snapd[231]: cache.go:320: removed 0 entries/    0 from downloads cache
+Dec 17 00:06:58 juju-07c50d-1 systemd[1]: /lib/systemd/system/snapd.service:23: Unknown key name 'RestartMode' in section 'Service', ignoring.
+Dec 17 00:06:59 juju-07c50d-1 systemd[1]: /lib/systemd/system/snapd.service:23: Unknown key name 'RestartMode' in section 'Service', ignoring.
+Dec 17 00:07:00 juju-07c50d-1 snapd[231]: backend.go:287: reloading profiles of snap-confine provided by the system snap
+Dec 17 00:08:14 juju-07c50d-1 systemd[1]: /lib/systemd/system/snapd.service:23: Unknown key name 'RestartMode' in section 'Service', ignoring.
+Dec 17 00:08:15 juju-07c50d-1 systemd[1]: /lib/systemd/system/snapd.service:23: Unknown key name 'RestartMode' in section 'Service', ignoring.
+Dec 17 00:11:35 juju-07c50d-1 snapd[231]: taskrunner.go:304: Change 16 task (Download snap "charmed-postgresql" (417) from channel "latest/stable") failed: Get "https://canonical-bos01.cdn.snapcraftcontent.com/download-origin/canonical-lgw01/mAiAP9VqaDs9TXjjb9RpIULHkYwb9IoH_417.snap?interactive=1&token=1797480000_22d02c2d4e0456bb6dbb0a229ecd16d1044fff92": dial tcp [2620:2d:4002:1::33]:443: connect: network is unreachable
+
+unit-postgresql-1: 00:11:36 ERROR unit.postgresql/1.juju-log upgrade:0: Uncaught exception while in charm code:
+Traceback (most recent call last):
+  File "/var/lib/juju/agents/unit-postgresql-1/charm/venv/lib/python3.10/site-packages/charmlibs/snap/_snap.py", line 321, in _snap
+    return subprocess.check_output(args, text=True, stderr=subprocess.PIPE)
+  File "/usr/lib/python3.10/subprocess.py", line 421, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+  File "/usr/lib/python3.10/subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['snap', 'refresh', 'charmed-postgresql', '--revision="417"']' returned non-zero exit status 1.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/var/lib/juju/agents/unit-postgresql-1/charm/src/charm.py", line 2730, in <module>
+    main(PostgresqlOperatorCharm)
+  File "/var/lib/juju/agents/unit-postgresql-1/charm/venv/lib/python3.10/site-packages/ops/__init__.py", line 360, in __call__
+    return _main.main(charm_class=charm_class, use_juju_for_storage=use_juju_for_storage)
+  File "/var/lib/juju/agents/unit-postgresql-1/charm/venv/lib/python3.10/site-packages/ops/_main.py", line 527, in main
+    manager.run()
+  File "/var/lib/juju/agents/unit-postgresql-1/charm/venv/lib/python3.10/site-packages/ops/_main.py", line 511, in run
+    self._emit()
+  File "/var/lib/juju/agents/unit-postgresql-1/charm/venv/lib/python3.10/site-packages/ops/_main.py", line 444, in _emit
+    self._emit_charm_event(self.dispatcher.event_name)
+  File "/var/lib/juju/agents/unit-postgresql-1/charm/venv/lib/python3.10/site-packages/ops/_main.py", line 488, in _emit_charm_event
+    event_to_emit.emit(*args, **kwargs)
+  File "/var/lib/juju/agents/unit-postgresql-1/charm/venv/lib/python3.10/site-packages/ops/framework.py", line 338, in emit
+    framework._emit(event)
+  File "/var/lib/juju/agents/unit-postgresql-1/charm/venv/lib/python3.10/site-packages/ops/framework.py", line 904, in _emit
+    self._reemit(event_path)
+  File "/var/lib/juju/agents/unit-postgresql-1/charm/venv/lib/python3.10/site-packages/ops/framework.py", line 1032, in _reemit
+    custom_handler(event)
+  File "/var/lib/juju/agents/unit-postgresql-1/charm/lib/charms/data_platform_libs/v0/upgrade.py", line 1016, in on_upgrade_changed
+    getattr(self.on, "upgrade_granted").emit()
+  File "/var/lib/juju/agents/unit-postgresql-1/charm/venv/lib/python3.10/site-packages/ops/framework.py", line 338, in emit
+    framework._emit(event)
+  File "/var/lib/juju/agents/unit-postgresql-1/charm/venv/lib/python3.10/site-packages/ops/framework.py", line 904, in _emit
+    self._reemit(event_path)
+  File "/var/lib/juju/agents/unit-postgresql-1/charm/venv/lib/python3.10/site-packages/ops/framework.py", line 1032, in _reemit
+    custom_handler(event)
+  File "/var/lib/juju/agents/unit-postgresql-1/charm/src/upgrade.py", line 164, in _on_upgrade_granted
+    self.charm._install_snap_packages(packages=SNAP_PACKAGES, refresh=True)
+  File "/var/lib/juju/agents/unit-postgresql-1/charm/src/charm.py", line 1921, in _install_snap_packages
+    snap_package.ensure(
+  File "/var/lib/juju/agents/unit-postgresql-1/charm/venv/lib/python3.10/site-packages/charmlibs/snap/_snap.py", line 650, in ensure
+    self._refresh(channel=channel, cohort=cohort, revision=revision, devmode=devmode)
+  File "/var/lib/juju/agents/unit-postgresql-1/charm/venv/lib/python3.10/site-packages/charmlibs/snap/_snap.py", line 578, in _refresh
+    self._snap('refresh', args)
+  File "/var/lib/juju/agents/unit-postgresql-1/charm/venv/lib/python3.10/site-packages/charmlibs/snap/_snap.py", line 324, in _snap
+    raise SnapError._from_called_process_error(msg=msg, error=e) from e
+charmlibs.snap._snap.SnapError: Snap: 'charmed-postgresql' -- command ['snap', 'refresh', 'charmed-postgresql', '--revision="417"'] failed!
+Stderr:
+error: cannot perform the following tasks:
+- Download snap "charmed-postgresql" (417) from channel "latest/stable" (Get "https://canonical-bos01.cdn.snapcraftcontent.com/download-origin/canonical-lgw01/mAiAP9VqaDs9TXjjb9RpIULHkYwb9IoH_417.snap?interactive=1&token=1797480000_22d02c2d4e0456bb6dbb0a229ecd16d1044fff92": dial tcp [2620:2d:4002:1::33]:443: connect: network is unreachable)
+
+Latest logs:
+Dec 17 00:06:34 juju-07c50d-1 systemd[1]: /lib/systemd/system/snapd.service:23: Unknown key name 'RestartMode' in section 'Service', ignoring.
+Dec 17 00:06:40 juju-07c50d-1 systemd[1]: /lib/systemd/system/snapd.service:23: Unknown key name 'RestartMode' in section 'Service', ignoring.
+Dec 17 00:06:40 juju-07c50d-1 systemd[1]: /lib/systemd/system/snapd.service:23: Unknown key name 'RestartMode' in section 'Service', ignoring.
+Dec 17 00:06:40 juju-07c50d-1 systemd[1]: /lib/systemd/system/snapd.service:23: Unknown key name 'RestartMode' in section 'Service', ignoring.
+Dec 17 00:06:52 juju-07c50d-1 snapd[231]: api_snaps.go:522: Installing snap "charmed-postgresql" revision 470
+Dec 17 00:06:52 juju-07c50d-1 groupadd[2771]: group added to /etc/group: name=snapd-range-524288-root, GID=524288
+Dec 17 00:06:52 juju-07c50d-1 groupadd[2771]: group added to /etc/gshadow: name=snapd-range-524288-root
+Dec 17 00:06:52 juju-07c50d-1 groupadd[2771]: new group: name=snapd-range-524288-root, GID=524288
+Dec 17 00:06:52 juju-07c50d-1 useradd[2777]: new user: name=snapd-range-524288-root, UID=524288, GID=524288, home=/nonexistent, shell=/usr/bin/false, from=none
+Dec 17 00:06:52 juju-07c50d-1 groupadd[2784]: group added to /etc/group: name=snap_daemon, GID=584788
+Dec 17 00:06:52 juju-07c50d-1 groupadd[2784]: group added to /etc/gshadow: name=snap_daemon
+Dec 17 00:06:52 juju-07c50d-1 groupadd[2784]: new group: name=snap_daemon, GID=584788
+Dec 17 00:06:53 juju-07c50d-1 useradd[2790]: new user: name=snap_daemon, UID=584788, GID=584788, home=/nonexistent, shell=/usr/bin/false, from=none
+Dec 17 00:06:56 juju-07c50d-1 snapd[231]: cache.go:320: removed 0 entries/    0 from downloads cache
+Dec 17 00:06:58 juju-07c50d-1 systemd[1]: /lib/systemd/system/snapd.service:23: Unknown key name 'RestartMode' in section 'Service', ignoring.
+Dec 17 00:06:59 juju-07c50d-1 systemd[1]: /lib/systemd/system/snapd.service:23: Unknown key name 'RestartMode' in section 'Service', ignoring.
+Dec 17 00:07:00 juju-07c50d-1 snapd[231]: backend.go:287: reloading profiles of snap-confine provided by the system snap
+Dec 17 00:08:14 juju-07c50d-1 systemd[1]: /lib/systemd/system/snapd.service:23: Unknown key name 'RestartMode' in section 'Service', ignoring.
+Dec 17 00:08:15 juju-07c50d-1 systemd[1]: /lib/systemd/system/snapd.service:23: Unknown key name 'RestartMode' in section 'Service', ignoring.
+Dec 17 00:11:35 juju-07c50d-1 snapd[231]: taskrunner.go:304: Change 16 task (Download snap "charmed-postgresql" (417) from channel "latest/stable") failed: Get "https://canonical-bos01.cdn.snapcraftcontent.com/download-origin/canonical-lgw01/mAiAP9VqaDs9TXjjb9RpIULHkYwb9IoH_417.snap?interactive=1&token=1797480000_22d02c2d4e0456bb6dbb0a229ecd16d1044fff92": dial tcp [2620:2d:4002:1::33]:443: connect: network is unreachable
+
+unit-postgresql-1: 00:11:36 ERROR juju.worker.uniter.operation hook "upgrade-relation-changed" (via hook dispatching script: dispatch) failed: exit status 1
+
+[32mINFO    [0m pytest_operator.plugin:plugin.py:1039 Forgetting model main...
