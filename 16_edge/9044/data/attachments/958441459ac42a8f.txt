@@ -1,0 +1,185 @@
+[32mINFO    [0m integration.ha_tests.helpers:helpers.py:104 Initial writes {'testing.postgresql-0': 86, 'testing.postgresql-2': 86}
+[32mINFO    [0m integration.ha_tests.helpers:helpers.py:114 Retry writes {'testing.postgresql-0': 88, 'testing.postgresql-2': 88}
+[32mINFO    [0m integration.ha_tests.helpers:helpers.py:223 checking that the former primary is now a replica
+[32mINFO    [0m integration.ha_tests.helpers:helpers.py:229 checking that all units are part of the same cluster
+[32mINFO    [0m integration.ha_tests.helpers:helpers.py:243 checking that no writes to the database were missed after stopping the writes
+[32mINFO    [0m integration.ha_tests.helpers:helpers.py:268 member: testing.postgresql-0, count: 96, max_number_written: 96, total_expected_writes: 96
+[32mINFO    [0m integration.ha_tests.helpers:helpers.py:268 member: testing.postgresql-2, count: 96, max_number_written: 96, total_expected_writes: 96
+[32mINFO    [0m integration.ha_tests.helpers:helpers.py:268 member: testing.postgresql-3, count: 96, max_number_written: 96, total_expected_writes: 96
+[32mINFO    [0m integration.ha_tests.helpers:helpers.py:249 checking that the former primary is up to date with the cluster after restarting
+[32mINFO    [0m pytest_operator.plugin:plugin.py:951 Model status:
+
+Model    Controller     Cloud/Region         Version  SLA          Timestamp
+testing  concierge-lxd  localhost/localhost  3.6.31   unsupported  01:45:16Z
+
+App                  Version  Status  Scale  Charm                Channel      Rev  Exposed  Message
+postgresql           16.16    active      3  postgresql                          0  no       
+postgresql-test-app           active      1  postgresql-test-app  latest/edge  646  no       received database credentials of the first database
+
+Unit                    Workload  Agent  Machine  Public address  Ports     Message
+postgresql-test-app/0*  active    idle   3        10.192.167.27             received database credentials of the first database
+postgresql/0*           active    idle   0        10.192.167.50   5432/tcp  
+postgresql/2            active    idle   2        10.192.167.80   5432/tcp  Primary
+postgresql/3            active    idle   4        10.192.167.49   5432/tcp  
+
+Machine  State    Address        Inst id        Base          AZ             Message
+0        started  10.192.167.50  juju-114be7-0  ubuntu@24.04  runnervmdxvd2  Running
+2        started  10.192.167.80  juju-114be7-2  ubuntu@24.04  runnervmdxvd2  Running
+3        started  10.192.167.27  juju-114be7-3  ubuntu@24.04  runnervmdxvd2  Running
+4        started  10.192.167.49  juju-114be7-4  ubuntu@24.04  runnervmdxvd2  Running
+
+[32mINFO    [0m pytest_operator.plugin:plugin.py:957 Juju error logs:
+
+machine-0: 01:26:04 ERROR juju.worker.dependency "lxd-container-provisioner" manifold worker returned unexpected error: container types not yet available
+machine-0: 01:26:04 ERROR juju.worker.dependency "kvm-container-provisioner" manifold worker returned unexpected error: container types not yet available
+machine-1: 01:26:08 ERROR juju.worker.dependency "lxd-container-provisioner" manifold worker returned unexpected error: container types not yet available
+machine-1: 01:26:08 ERROR juju.worker.dependency "kvm-container-provisioner" manifold worker returned unexpected error: container types not yet available
+machine-3: 01:26:19 ERROR juju.worker.dependency "lxd-container-provisioner" manifold worker returned unexpected error: container types not yet available
+machine-3: 01:26:19 ERROR juju.worker.dependency "kvm-container-provisioner" manifold worker returned unexpected error: container types not yet available
+unit-postgresql-0: 01:26:23 ERROR unit.postgresql/0.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f4b9a1d9fa0 state=finished raised Exception>]
+unit-postgresql-0: 01:26:23 ERROR unit.postgresql/0.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f4b996c3860 state=finished raised Exception>]
+unit-postgresql-0: 01:26:26 ERROR unit.postgresql/0.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f251295ba70 state=finished raised Exception>]
+unit-postgresql-0: 01:26:26 ERROR unit.postgresql/0.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f251261cfe0 state=finished raised Exception>]
+unit-postgresql-1: 01:26:26 ERROR unit.postgresql/1.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f07ea79fe60 state=finished raised Exception>]
+unit-postgresql-1: 01:26:26 ERROR unit.postgresql/1.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f07e9c57ef0 state=finished raised Exception>]
+unit-postgresql-0: 01:26:27 ERROR unit.postgresql/0.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fc486167c20 state=finished raised Exception>]
+unit-postgresql-0: 01:26:28 ERROR unit.postgresql/0.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fc485714ce0 state=finished raised Exception>]
+unit-postgresql-1: 01:26:28 ERROR unit.postgresql/1.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f6d2d527830 state=finished raised Exception>]
+unit-postgresql-1: 01:26:28 ERROR unit.postgresql/1.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f6d2d530a10 state=finished raised Exception>]
+unit-postgresql-0: 01:26:29 ERROR unit.postgresql/0.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f33411316d0 state=finished raised Exception>]
+unit-postgresql-0: 01:26:29 ERROR unit.postgresql/0.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f3341132cf0 state=finished raised Exception>]
+unit-postgresql-1: 01:26:30 ERROR unit.postgresql/1.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f416a9f5760 state=finished raised Exception>]
+unit-postgresql-1: 01:26:30 ERROR unit.postgresql/1.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f416a410ce0 state=finished raised Exception>]
+unit-postgresql-0: 01:26:31 ERROR unit.postgresql/0.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f99b336f320 state=finished raised Exception>]
+unit-postgresql-1: 01:26:32 ERROR unit.postgresql/1.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f35e27059a0 state=finished raised Exception>]
+unit-postgresql-1: 01:26:32 ERROR unit.postgresql/1.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f35e2706ea0 state=finished raised Exception>]
+unit-postgresql-1: 01:26:33 ERROR unit.postgresql/1.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f5e475f7c50 state=finished raised Exception>]
+machine-2: 01:26:37 ERROR juju.worker.dependency "lxd-container-provisioner" manifold worker returned unexpected error: container types not yet available
+machine-2: 01:26:37 ERROR juju.worker.dependency "kvm-container-provisioner" manifold worker returned unexpected error: container types not yet available
+unit-postgresql-2: 01:26:51 ERROR unit.postgresql/2.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f316cea37a0 state=finished raised Exception>]
+unit-postgresql-2: 01:26:51 ERROR unit.postgresql/2.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f316b8cf440 state=finished raised Exception>]
+unit-postgresql-2: 01:26:53 ERROR unit.postgresql/2.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fbf0075c1a0 state=finished raised Exception>]
+unit-postgresql-2: 01:26:53 ERROR unit.postgresql/2.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fbefff32d20 state=finished raised Exception>]
+unit-postgresql-2: 01:26:55 ERROR unit.postgresql/2.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f9f740ef470 state=finished raised Exception>]
+unit-postgresql-2: 01:26:55 ERROR unit.postgresql/2.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f9f73618860 state=finished raised Exception>]
+unit-postgresql-2: 01:26:56 ERROR unit.postgresql/2.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f5ba7dfb9b0 state=finished raised Exception>]
+unit-postgresql-2: 01:26:57 ERROR unit.postgresql/2.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f5ba7342d20 state=finished raised Exception>]
+unit-postgresql-2: 01:26:58 ERROR unit.postgresql/2.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f23c95f7d10 state=finished raised Exception>]
+unit-postgresql-0: 01:27:02 ERROR unit.postgresql/0.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f99b213fa70 state=finished raised Exception>]
+unit-postgresql-1: 01:27:03 ERROR unit.postgresql/1.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f5e46b3e7e0 state=finished raised Exception>]
+unit-postgresql-0: 01:27:05 ERROR unit.postgresql/0.juju-log status-peers:1: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fbf870411c0 state=finished raised Exception>]
+unit-postgresql-0: 01:27:05 ERROR unit.postgresql/0.juju-log status-peers:1: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fbf876fa0f0 state=finished raised Exception>]
+unit-postgresql-1: 01:27:06 ERROR unit.postgresql/1.juju-log database:5: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f9fca81eed0 state=finished raised Exception>]
+unit-postgresql-1: 01:27:06 ERROR unit.postgresql/1.juju-log database:5: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f9fc963a9f0 state=finished raised Exception>]
+unit-postgresql-0: 01:27:07 ERROR unit.postgresql/0.juju-log database-peers:2: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fe3e71ddbe0 state=finished raised Exception>]
+unit-postgresql-0: 01:27:07 ERROR unit.postgresql/0.juju-log database-peers:2: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fe3e7804e00 state=finished raised Exception>]
+unit-postgresql-1: 01:27:07 ERROR unit.postgresql/1.juju-log database-peers:2: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fa7e23fe060 state=finished raised Exception>]
+unit-postgresql-1: 01:27:07 ERROR unit.postgresql/1.juju-log database-peers:2: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fa7e24242c0 state=finished raised Exception>]
+unit-postgresql-0: 01:27:08 ERROR unit.postgresql/0.juju-log restart:3: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7febcfcf73e0 state=finished raised Exception>]
+unit-postgresql-0: 01:27:09 ERROR unit.postgresql/0.juju-log restart:3: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7febceb32270 state=finished raised Exception>]
+unit-postgresql-1: 01:27:09 ERROR unit.postgresql/1.juju-log refresh-v-three:0: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f93b4c36810 state=finished raised Exception>]
+unit-postgresql-1: 01:27:09 ERROR unit.postgresql/1.juju-log refresh-v-three:0: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f93b4c42cc0 state=finished raised Exception>]
+unit-postgresql-0: 01:27:11 ERROR unit.postgresql/0.juju-log database:5: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f640542c200 state=finished raised Exception>]
+unit-postgresql-0: 01:27:11 ERROR unit.postgresql/0.juju-log database:5: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f6405423f20 state=finished raised Exception>]
+unit-postgresql-1: 01:27:11 ERROR unit.postgresql/1.juju-log restart:3: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f38b900d940 state=finished raised Exception>]
+unit-postgresql-1: 01:27:11 ERROR unit.postgresql/1.juju-log restart:3: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f38b900eab0 state=finished raised Exception>]
+unit-postgresql-0: 01:27:13 ERROR unit.postgresql/0.juju-log refresh-v-three:0: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fe575760230 state=finished raised Exception>]
+unit-postgresql-0: 01:27:13 ERROR unit.postgresql/0.juju-log refresh-v-three:0: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fe576942780 state=finished raised Exception>]
+unit-postgresql-1: 01:27:13 ERROR unit.postgresql/1.juju-log status-peers:1: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f365215a3f0 state=finished raised Exception>]
+unit-postgresql-1: 01:27:13 ERROR unit.postgresql/1.juju-log status-peers:1: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f3651f4e600 state=finished raised Exception>]
+unit-postgresql-0: 01:27:15 ERROR unit.postgresql/0.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f1ebc807f80 state=finished raised Exception>]
+unit-postgresql-1: 01:27:15 ERROR unit.postgresql/1.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f9439d22ae0 state=finished raised Exception>]
+unit-postgresql-1: 01:27:15 ERROR unit.postgresql/1.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f943d11b230 state=finished raised Exception>]
+unit-postgresql-1: 01:27:17 ERROR unit.postgresql/1.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f67ed1a5be0 state=finished raised Exception>]
+unit-postgresql-1: 01:27:17 ERROR unit.postgresql/1.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f67ed1bd460 state=finished raised Exception>]
+unit-postgresql-1: 01:27:19 ERROR unit.postgresql/1.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f90d734b680 state=finished raised Exception>]
+unit-postgresql-1: 01:27:19 ERROR unit.postgresql/1.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f90d61c5bb0 state=finished raised Exception>]
+unit-postgresql-1: 01:27:21 ERROR unit.postgresql/1.juju-log database:5: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fc573e49190 state=finished raised Exception>]
+unit-postgresql-1: 01:27:21 ERROR unit.postgresql/1.juju-log database:5: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fc572ca6db0 state=finished raised Exception>]
+unit-postgresql-1: 01:27:23 ERROR unit.postgresql/1.juju-log database:5: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fdb8cae6210 state=finished raised Exception>]
+unit-postgresql-1: 01:27:23 ERROR unit.postgresql/1.juju-log database:5: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fdb8b0b8e00 state=finished raised Exception>]
+unit-postgresql-1: 01:27:25 ERROR unit.postgresql/1.juju-log database:5: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fc89829a1b0 state=finished raised Exception>]
+unit-postgresql-1: 01:27:25 ERROR unit.postgresql/1.juju-log database:5: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fc89684c170 state=finished raised Exception>]
+unit-postgresql-2: 01:27:25 ERROR unit.postgresql/2.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f23c8b48ef0 state=finished raised Exception>]
+unit-postgresql-1: 01:27:27 ERROR unit.postgresql/1.juju-log database-peers:2: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f3255d02330 state=finished raised Exception>]
+unit-postgresql-1: 01:27:27 ERROR unit.postgresql/1.juju-log database-peers:2: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f3254333590 state=finished raised Exception>]
+unit-postgresql-2: 01:27:27 ERROR unit.postgresql/2.juju-log database-peers:2: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f8c93a03cb0 state=finished raised Exception>]
+unit-postgresql-2: 01:27:27 ERROR unit.postgresql/2.juju-log database-peers:2: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f8c92860380 state=finished raised Exception>]
+unit-postgresql-1: 01:27:28 ERROR unit.postgresql/1.juju-log database-peers:2: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fed7df3a180 state=finished raised Exception>]
+unit-postgresql-1: 01:27:29 ERROR unit.postgresql/1.juju-log database-peers:2: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fed7cdc5190 state=finished raised Exception>]
+unit-postgresql-2: 01:27:29 ERROR unit.postgresql/2.juju-log status-peers:1: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7efe2824f7d0 state=finished raised Exception>]
+unit-postgresql-2: 01:27:29 ERROR unit.postgresql/2.juju-log status-peers:1: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7efe2898dee0 state=finished raised Exception>]
+unit-postgresql-1: 01:27:30 ERROR unit.postgresql/1.juju-log refresh-v-three:0: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fd8941d35f0 state=finished raised Exception>]
+unit-postgresql-1: 01:27:31 ERROR unit.postgresql/1.juju-log refresh-v-three:0: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fd8925c4ce0 state=finished raised Exception>]
+unit-postgresql-2: 01:27:31 ERROR unit.postgresql/2.juju-log refresh-v-three:0: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f4e30d25160 state=finished raised Exception>]
+unit-postgresql-0: 01:27:31 ERROR unit.postgresql/0.juju-log single_kernel_postgresql.managers.patroni:Unable to get the state of the cluster
+Traceback (most recent call last):
+  File "/var/lib/juju/agents/unit-postgresql-0/charm/venv/lib/python3.12/site-packages/single_kernel_postgresql/managers/patroni.py", line 503, in online_cluster_members
+    cluster_status = self.cached_cluster_status
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/functools.py", line 995, in __get__
+    val = self.func(instance)
+          ^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/juju/agents/unit-postgresql-0/charm/venv/lib/python3.12/site-packages/single_kernel_postgresql/managers/patroni.py", line 208, in cached_cluster_status
+    return self.cluster_status()
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/juju/agents/unit-postgresql-0/charm/venv/lib/python3.12/site-packages/single_kernel_postgresql/managers/patroni.py", line 218, in cluster_status
+    raise RetryError(
+tenacity.RetryError: RetryError[<Future at 0x7f1ebc84ab70 state=finished raised Exception>]
+unit-postgresql-2: 01:27:31 ERROR unit.postgresql/2.juju-log refresh-v-three:0: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f4e2fb7b1a0 state=finished raised Exception>]
+unit-postgresql-0: 01:27:31 ERROR unit.postgresql/0.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f1ebce24c50 state=finished raised Exception>]
+unit-postgresql-1: 01:27:33 ERROR unit.postgresql/1.juju-log database-peers:2: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f8ae4fe6960 state=finished raised Exception>]
+unit-postgresql-2: 01:27:33 ERROR unit.postgresql/2.juju-log restart:3: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f2a6f946330 state=finished raised Exception>]
+unit-postgresql-2: 01:27:33 ERROR unit.postgresql/2.juju-log restart:3: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f2a6f97ef60 state=finished raised Exception>]
+unit-postgresql-0: 01:27:34 ERROR unit.postgresql/0.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f84b90df770 state=finished raised Exception>]
+unit-postgresql-0: 01:27:34 ERROR unit.postgresql/0.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f84b74c4050 state=finished raised Exception>]
+unit-postgresql-1: 01:27:34 ERROR unit.postgresql/1.juju-log database-peers:2: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f8ae3c0d8e0 state=finished raised Exception>]
+unit-postgresql-2: 01:27:35 ERROR unit.postgresql/2.juju-log database:5: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fd3e9a00140 state=finished raised Exception>]
+unit-postgresql-2: 01:27:35 ERROR unit.postgresql/2.juju-log database:5: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fd3e91e24e0 state=finished raised Exception>]
+unit-postgresql-0: 01:27:37 ERROR unit.postgresql/0.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f983f9735c0 state=finished raised Exception>]
+unit-postgresql-1: 01:27:37 ERROR unit.postgresql/1.juju-log restart:3: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f78342a79b0 state=finished raised Exception>]
+unit-postgresql-2: 01:27:37 ERROR unit.postgresql/2.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f7dc80c67b0 state=finished raised Exception>]
+unit-postgresql-2: 01:27:37 ERROR unit.postgresql/2.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f7dc7ad3da0 state=finished raised Exception>]
+unit-postgresql-1: 01:27:38 ERROR unit.postgresql/1.juju-log restart:3: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f7834308680 state=finished raised Exception>]
+unit-postgresql-0: 01:27:40 ERROR unit.postgresql/0.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f983f9e3920 state=finished raised Exception>]
+unit-postgresql-2: 01:27:40 ERROR unit.postgresql/2.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f700c932ea0 state=finished raised Exception>]
+unit-postgresql-1: 01:27:40 ERROR unit.postgresql/1.juju-log database-peers:2: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f29d7e567e0 state=finished raised Exception>]
+unit-postgresql-2: 01:27:40 ERROR unit.postgresql/2.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f700a8026c0 state=finished raised Exception>]
+unit-postgresql-1: 01:27:41 ERROR unit.postgresql/1.juju-log database-peers:2: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f29d6d1bc80 state=finished raised Exception>]
+unit-postgresql-2: 01:27:43 ERROR unit.postgresql/2.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fb9fd09f8f0 state=finished raised Exception>]
+unit-postgresql-1: 01:30:51 ERROR unit.postgresql/1.juju-log single_kernel_postgresql.utils.postgresql:Failed to list PostgreSQL database users: connection to server on socket "/tmp/snap-private-tmp/snap.charmed-postgresql/tmp//.s.PGSQL.5432" failed: FATAL:  the database system is starting up
+
+machine-1: 01:35:31 ERROR juju.api.watcher error trying to stop watcher: connection is shutdown before send: connection is shut down
+machine-1: 01:35:31 ERROR juju.api.watcher error trying to stop watcher: connection is shutdown before send: connection is shut down
+machine-1: 01:35:31 ERROR juju.api.watcher error trying to stop watcher: connection is shutdown before send: connection is shut down
+machine-1: 01:35:31 ERROR juju.api.watcher error trying to stop watcher: connection is shutdown before send: connection is shut down
+machine-1: 01:35:31 ERROR juju.api.watcher error trying to stop watcher: connection is shutdown before send: connection is shut down
+machine-4: 01:37:13 ERROR juju.worker.dependency "lxd-container-provisioner" manifold worker returned unexpected error: container types not yet available
+machine-4: 01:37:13 ERROR juju.worker.dependency "kvm-container-provisioner" manifold worker returned unexpected error: container types not yet available
+unit-postgresql-3: 01:37:23 ERROR unit.postgresql/3.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fb8730c1b80 state=finished raised Exception>]
+unit-postgresql-3: 01:37:23 ERROR unit.postgresql/3.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fb8730c34d0 state=finished raised Exception>]
+unit-postgresql-3: 01:37:24 ERROR unit.postgresql/3.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f2c6a8ef290 state=finished raised Exception>]
+unit-postgresql-3: 01:37:24 ERROR unit.postgresql/3.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f2c69e36c00 state=finished raised Exception>]
+unit-postgresql-3: 01:37:25 ERROR unit.postgresql/3.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f316b4210a0 state=finished raised Exception>]
+unit-postgresql-3: 01:37:25 ERROR unit.postgresql/3.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f316ad26e40 state=finished raised Exception>]
+unit-postgresql-3: 01:37:26 ERROR unit.postgresql/3.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7faa488f3770 state=finished raised Exception>]
+unit-postgresql-3: 01:37:26 ERROR unit.postgresql/3.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7faa488d3ef0 state=finished raised Exception>]
+unit-postgresql-3: 01:37:28 ERROR unit.postgresql/3.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fb09f9ff7d0 state=finished raised Exception>]
+unit-postgresql-3: 01:37:52 ERROR unit.postgresql/3.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fb09fa0b380 state=finished raised Exception>]
+unit-postgresql-3: 01:37:55 ERROR unit.postgresql/3.juju-log refresh-v-three:0: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fd382b5f740 state=finished raised Exception>]
+unit-postgresql-3: 01:37:55 ERROR unit.postgresql/3.juju-log refresh-v-three:0: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fd382829580 state=finished raised Exception>]
+unit-postgresql-3: 01:37:57 ERROR unit.postgresql/3.juju-log database-peers:2: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f5bcf812db0 state=finished raised Exception>]
+unit-postgresql-3: 01:37:57 ERROR unit.postgresql/3.juju-log database-peers:2: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f5bd1bcdcd0 state=finished raised Exception>]
+unit-postgresql-3: 01:37:59 ERROR unit.postgresql/3.juju-log status-peers:1: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f312bc4dd60 state=finished raised Exception>]
+unit-postgresql-3: 01:37:59 ERROR unit.postgresql/3.juju-log status-peers:1: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f312bc35850 state=finished raised Exception>]
+unit-postgresql-3: 01:38:01 ERROR unit.postgresql/3.juju-log database:5: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fbc33d832c0 state=finished raised Exception>]
+unit-postgresql-3: 01:38:02 ERROR unit.postgresql/3.juju-log database:5: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fbc34ee9700 state=finished raised Exception>]
+unit-postgresql-3: 01:38:03 ERROR unit.postgresql/3.juju-log restart:3: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fda5fcfec60 state=finished raised Exception>]
+unit-postgresql-3: 01:38:03 ERROR unit.postgresql/3.juju-log restart:3: single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fda5fca7710 state=finished raised Exception>]
+unit-postgresql-3: 01:38:05 ERROR unit.postgresql/3.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fac9f8fae40 state=finished raised Exception>]
+unit-postgresql-3: 01:38:05 ERROR unit.postgresql/3.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7faca14e8bf0 state=finished raised Exception>]
+unit-postgresql-3: 01:38:07 ERROR unit.postgresql/3.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f8c1f46d310 state=finished raised Exception>]
+unit-postgresql-3: 01:38:08 ERROR unit.postgresql/3.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7f8c1f496d20 state=finished raised Exception>]
+unit-postgresql-3: 01:38:10 ERROR unit.postgresql/3.juju-log single_kernel_postgresql.charms.vm_charm:failed to get primary with error RetryError[<Future at 0x7fe3baa8bcb0 state=finished raised Exception>]
+
+[32mINFO    [0m pytest_operator.plugin:plugin.py:1039 Forgetting model main...
