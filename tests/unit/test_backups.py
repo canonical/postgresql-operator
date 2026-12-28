@@ -750,6 +750,19 @@ def test_generate_backup_list_output(harness):
             "secret-key": " test-secret-key ",
             "path": " test-path/ ",
         }
+        # Test when the repository has not been initialised yet and pgBackRest
+        # returns an empty list (for example, shortly after relating to
+        # s3-integrator).
+        _execute_command.side_effect = [(0, "[]", ""), (0, "{}", "")]
+        assert (
+            harness.charm.backup._generate_backup_list_output()
+            == """Storage bucket name: test-bucket
+Backups base path: /test-path/backup/
+
+backup-id            | action              | status   | reference-backup-id  | LSN start/stop          | start-time           | finish-time          | timeline | backup-path
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------"""
+        )
+
         # Test when no backups are returned.
         _execute_command.side_effect = [(0, '[{"backup":[]}]', ""), (0, "{}", "")]
         assert (
