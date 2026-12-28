@@ -483,7 +483,11 @@ class PostgreSQLBackups(Object):
             extracted_error = self._extract_error_message(output, stderr)
             raise ListBackupsError(f"Failed to list backups with error: {extracted_error}")
 
-        backups = json.loads(output)[0]["backup"]
+        repository_info = next(iter(json.loads(output)), None)
+
+        # If the repository has not been initialised yet (for example, shortly
+        # after relating to s3-integrator), pgBackRest returns an empty list.
+        backups = repository_info["backup"] if repository_info is not None else []
         for backup in backups:
             backup_id, backup_type = self._parse_backup_id(backup["label"])
             backup_action = f"{backup_type} backup"
