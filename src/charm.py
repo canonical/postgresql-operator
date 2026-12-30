@@ -1722,6 +1722,13 @@ class PostgresqlOperatorCharm(TypedCharmBase[CharmConfig]):
         if self._handle_processes_failures():
             return
 
+        try:
+            if not self.is_connectivity_enabled and self.is_primary:
+                logger.warning("Primary unit has connectivity disabled; re-enabling connectivity")
+                self.backup._change_connectivity_to_database(connectivity=True)
+        except (RetryError, ConnectionError) as e:
+            logger.error(f"failed to check primary connectivity with error {e}")
+
         self.postgresql_client_relation.oversee_users()
         if self.primary_endpoint:
             self._update_relation_endpoints()

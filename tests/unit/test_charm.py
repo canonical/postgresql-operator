@@ -858,6 +858,20 @@ def test_on_update_status(harness):
         _restart_patroni.assert_called_once()
         _start_observer.assert_called_once()
 
+        # Test restoring stale connectivity=off on primary during update-status.
+        _update_config.reset_mock()
+        _member_started.return_value = True
+        _is_member_isolated.return_value = False
+        _is_primary.return_value = True
+        with harness.hooks_disabled():
+            harness.update_relation_data(
+                rel_id, harness.charm.unit.name, {"connectivity": "off"}
+            )
+        harness.charm.on.update_status.emit()
+        assert harness.charm.is_connectivity_enabled is True
+        assert harness.get_relation_data(rel_id, harness.charm.unit)["connectivity"] == "on"
+        _update_config.assert_called_once_with()
+
 
 def test_on_update_status_after_restore_operation(harness):
     with (
