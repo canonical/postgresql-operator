@@ -3,7 +3,7 @@
 import signal
 import sys
 from json import dumps
-from unittest.mock import Mock, PropertyMock, call, patch, sentinel
+from unittest.mock import MagicMock, Mock, PropertyMock, call, patch, sentinel
 
 import pytest
 from ops.charm import CharmBase
@@ -161,18 +161,22 @@ def test_main():
                 {"name": "unit-0", "api_url": "http://server1:8008/patroni", "role": "leader"},
             ]
         }
-        mock1 = Mock()
+        mock1 = MagicMock()
+        mock1.__enter__.return_value = mock1
         mock1.read.return_value = dumps(response1)
         response2 = {
             "members": [
                 {"name": "unit-2", "api_url": "https://server3:8008/patroni", "role": "leader"},
             ]
         }
-        mock2 = Mock()
+        mock2 = MagicMock()
+        mock2.__enter__.return_value = mock2
         mock2.read.return_value = dumps(response2)
         _urlopen.side_effect = [mock1, Exception, mock2]
         with pytest.raises(UnreachableUnitsError):
             main()
+        mock1.__exit__.assert_called_once_with(None, None, None)
+        mock2.__exit__.assert_called_once_with(None, None, None)
         assert _urlopen.call_args_list == [
             # Iteration 1. server2 is not called
             call("http://server1:8008/cluster", timeout=5, context=sentinel.sslcontext),
@@ -189,3 +193,46 @@ def test_main():
             "unit/0",
             "JUJU_DISPATCH_PATH=hooks/cluster_topology_change charm_dir/dispatch",
         ])
+
+
+def test_main_closes_urlopen_on_read_error():
+    with (
+        patch("scripts.cluster_topology_observer.check_for_database_changes"),
+        patch.object(
+            sys,
+            "argv",
+            ["cmd", "http://server1:8008,http://server2:8008", "run_cmd", "unit/0", "charm_dir"],
+        ),
+        patch("scripts.cluster_topology_observer.sleep", return_value=None),
+        patch("scripts.cluster_topology_observer.urlopen") as _urlopen,
+        patch("scripts.cluster_topology_observer.subprocess"),
+        patch(
+            "scripts.cluster_topology_observer.create_default_context",
+            return_value=sentinel.sslcontext,
+        ),
+    ):
+        failing_resp = MagicMock()
+        failing_resp.__enter__.return_value = failing_resp
+        failing_resp.read.side_effect = TimeoutError("timed out")
+
+        ok_resp = MagicMock()
+        ok_resp.__enter__.return_value = ok_resp
+        ok_resp.read.return_value = dumps({
+            "members": [
+                {"name": "unit-0", "api_url": "http://server1:8008/patroni", "role": "leader"},
+            ]
+        })
+
+        second_failing_resp = MagicMock()
+        second_failing_resp.__enter__.return_value = second_failing_resp
+        second_failing_resp.read.side_effect = OSError("connection reset")
+
+        _urlopen.side_effect = [failing_resp, ok_resp, second_failing_resp]
+        with pytest.raises(UnreachableUnitsError):
+            main()
+
+        failing_resp.__exit__.assert_called_once()
+        assert failing_resp.__exit__.call_args[0][0] is TimeoutError
+        ok_resp.__exit__.assert_called_once_with(None, None, None)
+        second_failing_resp.__exit__.assert_called_once()
+        assert second_failing_resp.__exit__.call_args[0][0] is OSError
