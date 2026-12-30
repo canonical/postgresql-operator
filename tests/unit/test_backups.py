@@ -1459,6 +1459,81 @@ Juju Version: test-juju-version
         mock_event.set_results.assert_called_once_with({"backup-status": "backup created"})
 
 
+def test_on_create_backup_action_restores_connectivity_on_promotion(harness):
+    with (
+        patch("charm.PostgresqlOperatorCharm.update_config") as _update_config,
+        patch(
+            "charm.PostgreSQLBackups._change_connectivity_to_database"
+        ) as _change_connectivity_to_database,
+        patch("charm.PostgreSQLBackups._run_backup") as _run_backup,
+        patch(
+            "charm.PostgresqlOperatorCharm.is_primary", new_callable=PropertyMock
+        ) as _is_primary,
+        patch("charm.PostgreSQLBackups._upload_content_to_s3", return_value=True),
+        patch("charm.PostgreSQLBackups._retrieve_s3_parameters", return_value=({}, [])),
+        patch("charm.PostgreSQLBackups._can_unit_perform_backup", return_value=(True, None)),
+        patch("ops.JujuVersion.from_environ", return_value="test-juju-version"),
+    ):
+        mock_event = MagicMock()
+        mock_event.params = {"type": "full"}
+
+        # Simulate unit starting as a replica and being promoted to primary during the backup.
+        _is_primary.return_value = False
+
+        def promote_during_backup(*args, **kwargs):
+            _is_primary.return_value = True
+
+        _run_backup.side_effect = promote_during_backup
+
+        harness.charm.backup._on_create_backup_action(mock_event)
+
+        _change_connectivity_to_database.assert_has_calls([
+            call(connectivity=False),
+            call(connectivity=True),
+        ])
+        _update_config.assert_has_calls([
+            call(is_creating_backup=True),
+            call(is_creating_backup=False),
+        ])
+        assert harness.charm.unit.status == ActiveStatus()
+
+
+def test_on_create_backup_action_restores_connectivity_on_exception(harness):
+    with (
+        patch("charm.PostgresqlOperatorCharm.update_config") as _update_config,
+        patch(
+            "charm.PostgreSQLBackups._change_connectivity_to_database"
+        ) as _change_connectivity_to_database,
+        patch(
+            "charm.PostgreSQLBackups._run_backup", side_effect=RuntimeError("backup error")
+        ),
+        patch(
+            "charm.PostgresqlOperatorCharm.is_primary",
+            new_callable=PropertyMock,
+            return_value=False,
+        ),
+        patch("charm.PostgreSQLBackups._upload_content_to_s3", return_value=True),
+        patch("charm.PostgreSQLBackups._retrieve_s3_parameters", return_value=({}, [])),
+        patch("charm.PostgreSQLBackups._can_unit_perform_backup", return_value=(True, None)),
+        patch("ops.JujuVersion.from_environ", return_value="test-juju-version"),
+    ):
+        mock_event = MagicMock()
+        mock_event.params = {"type": "full"}
+
+        with pytest.raises(RuntimeError, match="backup error"):
+            harness.charm.backup._on_create_backup_action(mock_event)
+
+        _change_connectivity_to_database.assert_has_calls([
+            call(connectivity=False),
+            call(connectivity=True),
+        ])
+        _update_config.assert_has_calls([
+            call(is_creating_backup=True),
+            call(is_creating_backup=False),
+        ])
+        assert harness.charm.unit.status == ActiveStatus()
+
+
 def test_on_list_backups_action(harness):
     with (
         patch(
