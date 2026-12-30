@@ -294,6 +294,34 @@ tests:
         eval_time: 8m
         exp_alerts: []
 
+  - name: PostgresqlHighRollbackRate fires when primary >2% and replica has no transactions
+    interval: 1m
+    input_series:
+      - series: 'pg_stat_database_xact_rollback{instance="localhost:9187",datname="appdb",datid="1",juju_unit="postgresql/0"}'
+        values: '10 20 30 40 50 60 70 80 90'
+      - series: 'pg_stat_database_xact_commit{instance="localhost:9187",datname="appdb",datid="1",juju_unit="postgresql/0"}'
+        values: '10 10 10 10 10 10 10 10 10'
+      - series: 'pg_stat_database_xact_rollback{instance="localhost:9187",datname="appdb",datid="1",juju_unit="postgresql/1"}'
+        values: '0 0 0 0 0 0 0 0 0'
+      - series: 'pg_stat_database_xact_commit{instance="localhost:9187",datname="appdb",datid="1",juju_unit="postgresql/1"}'
+        values: '0 0 0 0 0 0 0 0 0'
+    alert_rule_test:
+      - alertname: PostgresqlHighRollbackRate
+        eval_time: 8m
+        exp_alerts:
+          - exp_labels:
+              alertname: PostgresqlHighRollbackRate
+              severity: warning
+              instance: localhost:9187
+              datname: appdb
+              datid: "1"
+            exp_annotations:
+              summary: PostgreSQL instance localhost:9187 has a high rollback rate instance.
+              description: |
+                The ratio of transactions being aborted compared to committed is > 2 %.
+                This is probably happening due to unoptimized configurations related to commit delay, connections, memory, and WAL files.
+                LABELS = map[datid:1 datname:appdb instance:localhost:9187]
+
   # 2.2.10
   - name: PostgresqlCommitRateLow fires when commit rate <10
     interval: 1m
