@@ -100,6 +100,8 @@ tests:
     input_series:
       - series: 'pg_stat_user_tables_last_autovacuum{instance="pg1",relname="orders"}'
         values: '1 2 3 4 5 6 7 8 9'
+      - series: 'pg_stat_user_tables_n_dead_tup{instance="pg1",relname="orders"}'
+        values: '12 12 12 12 12 12 12 12 12'
     alert_rule_test:
       - alertname: PostgresqlTableNotAutoVacuumed
         eval_time: 8d
@@ -121,9 +123,23 @@ tests:
     input_series:
       - series: 'pg_stat_user_tables_last_autovacuum{instance="pg2",relname="customers"}'
         values: '0 0 0 0 0'
+      - series: 'pg_stat_user_tables_n_dead_tup{instance="pg2",relname="customers"}'
+        values: '12 12 12 12 12'
     alert_rule_test:
       - alertname: PostgresqlTableNotAutoVacuumed
         eval_time: 5d
+        exp_alerts: []
+
+  - name: PostgresqlTableNotAutoVacuumed does not fire for idle tables with no dead tuples
+    interval: 1d
+    input_series:
+      - series: 'pg_stat_user_tables_last_autovacuum{instance="pg3",relname="archive"}'
+        values: '1 2 3 4 5 6 7 8 9'
+      - series: 'pg_stat_user_tables_n_dead_tup{instance="pg3",relname="archive"}'
+        values: '0 0 0 0 0 0 0 0 0'
+    alert_rule_test:
+      - alertname: PostgresqlTableNotAutoVacuumed
+        eval_time: 8d
         exp_alerts: []
 
   # 2.2.5
