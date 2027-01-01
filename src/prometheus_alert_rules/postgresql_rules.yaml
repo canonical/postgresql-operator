@@ -46,7 +46,7 @@ groups:
     # 2.2.4
     # 10 days -> 7 days
     - alert: PostgresqlTableNotAutoVacuumed
-      expr: '(pg_stat_user_tables_last_autovacuum > 0) and (time() - pg_stat_user_tables_last_autovacuum) > 60 * 60 * 24 * 7'
+      expr: '(pg_stat_user_tables_last_autovacuum > 0) and (time() - pg_stat_user_tables_last_autovacuum) > 60 * 60 * 24 * 7 and pg_stat_user_tables_n_dead_tup > 0'
       for: 0m
       labels:
         severity: warning
